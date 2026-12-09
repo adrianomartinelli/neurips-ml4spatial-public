@@ -1,0 +1,4 @@
+# Our models' input, the default: arcsinh(x / 5), each channel clipped at the 0.99 quantile of its
+# non-zero values in the tissue's own image. Every command names a cohort file and one
+# normalization file: --dataset configs/datasets/<cohort>.yaml --dataset configs/datasets/normalization/arcsinh_clip.yaml
+normalization: {kind: arcsinh_clip, cofactor: 5, quantile: 0.99}

@@ -1,0 +1,16 @@
+cohort: cords2024cancer
+tile_size: 128
+exclude_channels: []
+# The controls: one pseudo-patient, 91 IMC tissues (docs/reference/spora-imc-cohorts.md).
+exclude_tissues: {original_patient_identifier: [Control]}
+min_foreground_fraction: 0.75
+min_cells: 16  # 50 cells at 224 px, scaled by tile area (findings 38)
+# cell_subtype is left out: it spells one class "Other" and "other".
+# "Other" (cell_category, cell_type) is exactly the cells that cell_type_atlas calls "Unknown".
+annotation_levels:
+  cell_category: [Other]
+  cell_type: [Other]
+  cell_type_atlas: [Unknown]
+cells_without_instance: drop  # 1371 of 5.9M cells in 127 tissues have no instance label
+clinical_columns: [cancer_type, grade_merged]
+split: {kind: grouped_kfold, n_folds: 5, val_fraction: 0.15, seed: 0}

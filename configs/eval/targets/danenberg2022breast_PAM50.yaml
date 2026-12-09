@@ -1,0 +1,6 @@
+# Patients by value in the prepared tissues table: Luminal A 228, Luminal B 161, Basal 87,
+# Normal-like 73, HER2 61, null excluded (docs/reference/spora-imc-cohorts.md).
+target:
+  kind: clinical
+  column: PAM50
+  classes: [Luminal A, Luminal B, Basal, HER2, Normal-like]

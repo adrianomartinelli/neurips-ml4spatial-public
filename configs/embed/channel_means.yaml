@@ -1,0 +1,3 @@
+featurizer: {kind: channel_means}
+batch_size: 64
+num_workers: 7

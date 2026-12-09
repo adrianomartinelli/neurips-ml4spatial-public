@@ -1,0 +1,30 @@
+# The base MAE of the earlier study (configs/train_danenberg2022_v1_128.yaml at f096700), with the
+# MAE paper's decoder (512 wide, 8 blocks, 16 heads) and AdamW betas (0.9, 0.95) (He et al. 2022,
+# appendix A.1; their Table 1, on ViT-L: a 1-block decoder costs ~8 points of linear probe). Next to
+# vit_tiny this decoder has ~4x the encoder's parameters (30M against 7M); it stays fixed across
+# sizes so that only the encoder varies.
+# `off` and `on` are quoted: unquoted, YAML reads them as booleans.
+model:
+  model_name: vit_tiny
+  patch_size: 16
+  decoder_dim: 512
+  decoder_depth: 8
+  decoder_num_heads: 16
+  mask_ratio: 0.75
+  lr: 0.0006
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  warmup_steps: 1000
+  max_steps: 10000
+  corr: {kind: "off"}
+  patch_weighting: {kind: "off"}
+augmentation:
+  flip: true
+  rotate: true
+  intensity_scale: [0.8, 1.2]
+batch_size: 128
+seed: 0
+checkpoint_steps: [1000, 2000, 3000, 5000, 7500]
+val_check_interval: 500
+preload_processes: 16  # the train job class's 16 CPUs (scripts/job_classes.tsv)
+precision: bf16-mixed  # 1.7-1.9x faster than 32-true, same eval numbers (findings 58)

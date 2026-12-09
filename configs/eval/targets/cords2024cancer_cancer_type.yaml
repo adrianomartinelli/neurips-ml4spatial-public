@@ -1,0 +1,8 @@
+# Fold 0 patients with tiles, train / val / test: Adenocarcinoma 413 / 75 / 115, Squamous cell carcinoma
+# 264 / 47 / 84. Left out, as #15 asks (two classes only): Adeno squamous cell carcinoma 20 / 3 / 8, Large cell carcinoma
+# 8 / 1 / 0, NSCLC 2 / 0 / 0, Basaloides Ca, Large cell neuroendocrine carcinoma and Mesotheliom 1 / 0 / 0
+# each, null 4 / 0 / 1.
+target:
+  kind: clinical
+  column: cancer_type
+  classes: [Adenocarcinoma, Squamous cell carcinoma]

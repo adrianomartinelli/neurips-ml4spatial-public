@@ -1,0 +1,14 @@
+cohort: danenberg2022breast
+tile_size: 128
+exclude_channels: []
+exclude_tissues: {}
+min_foreground_fraction: 0.75
+min_cells: 16  # 50 cells at 224 px, scaled by tile area (findings 38)
+annotation_levels:
+  cell_category: ["None"]
+  cell_type: ["None"]
+  cellPhenotype: []
+  cell_type_atlas: [Unknown]
+cells_without_instance: refuse
+clinical_columns: [ERStatus, Grade_merged, ERBB2_pos, PAM50]
+split: {kind: grouped_kfold, n_folds: 5, val_fraction: 0.15, seed: 0}

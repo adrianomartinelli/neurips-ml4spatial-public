@@ -1,0 +1,2 @@
+# Overlay on base.yaml: timm's ViT-S encoder, for the model-size sweep (vit_tiny is base.yaml's).
+model: {model_name: vit_small}

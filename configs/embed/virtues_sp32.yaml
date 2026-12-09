@@ -1,0 +1,11 @@
+# VirTues' published virtues-sp32 checkpoint (the README's choice for academic use, CC BY-NC 4.0),
+# with every external input pinned. Inputs: scripts/download_virtues.py; runs in the virtues pixi
+# environment: scripts/submit.sh virtues embed ... (docs/reference/virtues.md).
+featurizer:
+  kind: virtues
+  code_commit: d2c25e1c1ea7184f98802c5cfe19f0afe53a2c7e  # github.com/bunnelab/virtues, 2026-10-27
+  weights_revision: 43fd00fce052c46f9e0cc1a87f42806620632319  # huggingface.co/bunnelab/virtues
+  checkpoint: virtues-sp32
+  esm_model: esm2_t30_150M_UR50D
+batch_size: 64
+num_workers: 7

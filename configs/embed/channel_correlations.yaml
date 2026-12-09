@@ -1,0 +1,3 @@
+featurizer: {kind: channel_correlations}
+batch_size: 64
+num_workers: 7

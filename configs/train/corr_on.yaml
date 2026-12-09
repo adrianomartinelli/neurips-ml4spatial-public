@@ -1,0 +1,3 @@
+# Overlay on base.yaml: correlation loss on. alpha 4.4: the old paper's best alpha for vit_tiny on Danenberg 128 px.
+model:
+  corr: {kind: "on", alpha: 4.4}

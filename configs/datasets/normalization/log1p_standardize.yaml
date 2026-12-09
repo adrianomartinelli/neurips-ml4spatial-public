@@ -1,0 +1,5 @@
+# VirTues' input (docs/reference/virtues.md). Every command names a cohort file and one
+# normalization file, in either order; the other keys are the cohort's, so the two prepared
+# datasets of a cohort share tiles, splits and counts:
+# --dataset configs/datasets/<cohort>.yaml --dataset configs/datasets/normalization/log1p_standardize.yaml
+normalization: {kind: log1p_standardize, quantile: 0.99}

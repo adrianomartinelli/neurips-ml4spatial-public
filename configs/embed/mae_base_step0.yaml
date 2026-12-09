@@ -1,0 +1,7 @@
+# The untrained encoder of the base run: its step-0 checkpoint.
+featurizer:
+  kind: mae
+  train: ../train/base.yaml
+  step: 0
+batch_size: 128
+num_workers: 7

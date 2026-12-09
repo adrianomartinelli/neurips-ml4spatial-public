@@ -1,0 +1,9 @@
+# Gated-attention MIL (Ilse et al. 2018) as ported from f096700 (ClinicalMilConfig defaults).
+# The target comes from a second --eval file under configs/eval/targets/ (docs/reference/cli.md).
+hidden_dim: 128
+dropout: 0.25
+lr: 2.0e-4
+weight_decay: 1.0e-4
+epochs: 30
+selection_metric: macro_f1  # never the val loss (findings 35)
+seed: 0

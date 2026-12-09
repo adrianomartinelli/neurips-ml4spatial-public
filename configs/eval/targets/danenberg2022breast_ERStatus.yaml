@@ -1,0 +1,6 @@
+# Patients by value in the prepared tissues table: pos 541, neg 150, null 27. Null patients are
+# excluded; 26 of the 27 have tiles that pass the filter, so an eval counts 26.
+target:
+  kind: clinical
+  column: ERStatus
+  classes: [neg, pos]

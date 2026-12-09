@@ -1,0 +1,85 @@
+[project]
+name = "ml4spatialbio"
+version = "0.1.0"
+description = "Train and evaluate MAEs on imaging mass cytometry tiles from SPORA."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".pixi"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ml4spatialbio"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+# The login node has no GPU: install there with CONDA_OVERRIDE_CUDA=12.
+platforms = [{ name = "linux-64-cuda-12", platform = "linux-64", cuda = "12" }]
+
+[tool.pixi.pypi-dependencies]
+ml4spatialbio = { path = ".", editable = true }
+# From PyPI: conda-forge stops at 4.40.2, which has no `ArgumentParser.instantiate` (CFG-7) and
+# fails on a section file that references another file by path (docs/reference/cli.md).
+jsonargparse = ">=4.52"
+
+# Every package from conda-forge, so compiled packages link against the environment's own
+# libraries, not the host's.
+[tool.pixi.dependencies]
+python = "3.12.*"
+pytorch = { version = "*", build = "cuda*" }
+torchvision = { version = "*", build = "cuda*" }
+lightning = "*"
+timm = "*"
+zarr = ">=3"
+numpy = "*"
+scipy = "*"
+pandas = "*"
+pyarrow = "*"
+pandera = "*"
+pydantic = "*"
+pydantic-settings = "*"
+omegaconf = "*"
+scikit-learn = "*"
+wandb = "*"
+loguru = "*"
+
+[tool.pixi.feature.dev.dependencies]
+pytest = "*"
+ruff = "*"
+pre-commit = "*"
+
+# VirTues (#20): the `virtues` featurizer of `embed` runs in this environment, on top of the default
+# packages (same solve group, so the same pytorch build), with `pixi run -e virtues`.
+[tool.pixi.feature.virtues.dependencies]
+# conda-forge's build against conda-forge's pytorch 2.13 / CUDA 12.9: no source build. VirTues imports
+# FlashAttention-2 unconditionally (sm_80 or newer: every partition of the `virtues` job class).
+flash-attn = "*"
+einops = "*"
+safetensors = "*"
+huggingface_hub = "*"
+
+[tool.pixi.feature.virtues.pypi-dependencies]
+# Meta's ESM-2, as VirTues' marker embedding recipe loads it (`import esm`); only on PyPI.
+fair-esm = "==2.0.0"
+
+[tool.pixi.environments]
+default = { features = ["dev"], solve-group = "default" }
+virtues = { features = ["virtues", "dev"], solve-group = "default" }
+
+[tool.pixi.tasks]
+test = "pytest"
+lint = "ruff check ."
+format = "ruff format ."

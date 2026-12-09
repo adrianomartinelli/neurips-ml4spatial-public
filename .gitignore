@@ -1,0 +1,17 @@
+outputs/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.pixi/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+wandb/
+logs/
+slurm-*.out
+slurm-*.err
+*.parquet
+*.tiff
+*.tif

@@ -1,0 +1,3 @@
+# Overlay on base.yaml: patch weighting on. The old defaults (data/loss_weights.py at f096700); 5000 reference tiles (new).
+model:
+  patch_weighting: {kind: "on", reference_level: 0.99, w_min: 0.02, gamma: 1.0, w_max: 10.0, num_reference_tiles: 5000}

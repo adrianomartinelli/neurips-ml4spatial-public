@@ -1,0 +1,8 @@
+# The base run at its final checkpoint. A loss variant adds its train overlays, each as
+# `--embed.featurizer.train configs/train/<overlay>.yaml` (docs/reference/cli.md).
+featurizer:
+  kind: mae
+  train: ../train/base.yaml
+  step: final
+batch_size: 128
+num_workers: 7

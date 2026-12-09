@@ -1,0 +1,5 @@
+# Fold 0 patients with tiles, train / val / test: 1-2 195 / 43 / 62, 3 259 / 37 / 73, null 15 / 5 / 4.
+target:
+  kind: clinical
+  column: Grade_merged
+  classes: ['1-2', '3']

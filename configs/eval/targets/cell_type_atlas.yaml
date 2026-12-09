@@ -1,0 +1,2 @@
+# The cross-dataset headline level; every cohort with a SPORA atlas annotation has it.
+target: {kind: cell_type, level: cell_type_atlas}
